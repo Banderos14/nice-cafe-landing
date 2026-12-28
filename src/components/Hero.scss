@@ -1,0 +1,554 @@
+// The column showcase. Every photo sits in a rounded frame.
+.hero-stage {
+  background: var(--wall);
+
+  &__idle {
+    position: absolute;
+    inset: 0;
+    transition: opacity 0.4s;
+
+    &.is-behind {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s, visibility 0s 0.4s;
+    }
+  }
+
+  &__rule {
+    display: none;
+    position: absolute;
+    top: var(--header-height);
+    bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+
+  &__head {
+    position: absolute;
+    top: 5.25rem;
+    right: var(--gutter);
+    left: var(--gutter);
+  }
+
+  &__headline {
+    font-size: var(--text-headline);
+    line-height: 1;
+  }
+
+  &__line {
+    display: block;
+    overflow: hidden;
+    margin-top: -0.2em;
+    padding: 0.2em 0 0.1em;
+
+    // Room for the tail of the italic g, given back by the margin.
+    &:last-child {
+      margin-bottom: -0.14em;
+      padding-bottom: 0.24em;
+    }
+  }
+
+  &__rise {
+    animation: hero-rise 0.9s var(--ease) both;
+  }
+
+  &__strong {
+    display: block;
+    font-family: var(--font);
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  &__soft {
+    display: block;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  &__headline &__soft {
+    color: var(--clay);
+    animation-delay: 0.12s;
+  }
+
+  &__cta {
+    margin-top: 1rem;
+  }
+
+  // A second link lies above the column hit areas; the drawn one below stays in place.
+  &__cta--top {
+    display: none;
+  }
+
+  &__title {
+    display: none;
+    position: absolute;
+    font-family: var(--font);
+    bottom: 2rem;
+    left: calc(var(--index) * 25% + var(--gutter));
+    font-size: var(--text-title);
+    line-height: 1.05;
+  }
+
+  &__window {
+    display: none;
+  }
+
+  &__hit {
+    width: 100%;
+    height: 100%;
+  }
+
+  &__tiles {
+    position: absolute;
+    right: var(--inset);
+    bottom: var(--inset);
+    left: var(--inset);
+    z-index: 11;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: var(--inset);
+    height: min(54%, calc(100% - 20rem));
+  }
+
+  &__tile {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    color: var(--on-dark);
+    text-align: left;
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    > span {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 5rem 1rem 0.75rem;
+      background: linear-gradient(transparent, var(--scrim));
+      font-size: var(--text-lg);
+      line-height: 1.1;
+    }
+  }
+
+  // Opened story: grows out of its column.
+  &__story {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    visibility: hidden;
+    overflow: hidden;
+    opacity: 0;
+    // Seen for a moment on slow connections, until the photo arrives.
+    background: var(--wood-deep);
+    color: var(--on-dark);
+    clip-path: inset(var(--inset) round var(--radius));
+    transform: scale(0.93);
+    transform-origin: calc(var(--index) * 25% + 12.5%) 70%;
+    transition: opacity 0.2s ease, transform 0.5s var(--ease), visibility 0s 0.5s;
+
+    &.is-open {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.3s ease, transform 0.55s var(--ease);
+    }
+  }
+
+  &__story :focus-visible {
+    outline-color: var(--on-dark);
+    box-shadow: 0 0 0 6px var(--scrim);
+  }
+
+  // Switching stories only changes opacity.
+  &__backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.06);
+    transition: opacity 0.3s ease;
+
+    &.is-current {
+      z-index: -1;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  // The old photo stays whole underneath until the new one has covered it.
+  &__story.is-switching &__backdrop {
+    transition: opacity 0s 0.7s, transform 0s 0.7s;
+
+    &.is-current {
+      transition: opacity 0.7s ease, transform 1.4s var(--ease);
+    }
+  }
+
+  &__story-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--scrim) -5%, var(--scrim-soft) 26%, var(--scrim-soft) 45%, var(--scrim));
+  }
+
+  &__close {
+    position: absolute;
+    top: 6rem;
+    right: var(--gutter);
+    z-index: 1;
+    min-height: 2.75rem;
+    padding: 0 1.25rem;
+    border: 1px solid var(--line-on-dark);
+    border-radius: 99px;
+    background: var(--scrim-soft);
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    transition: background-color 0.3s, color 0.3s;
+
+    @media (hover: hover) {
+      &:hover {
+        background: var(--on-dark);
+        color: var(--ink);
+      }
+    }
+  }
+
+  &__next {
+    position: absolute;
+    top: 24%;
+    right: var(--gutter);
+    z-index: 1;
+    width: 9rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+
+  &__next-photo {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 50%;
+    box-shadow: 0 16px 40px var(--scrim);
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.45s ease, transform 0.6s var(--ease);
+
+      &.is-current {
+        opacity: 1;
+      }
+    }
+  }
+
+  &__next-arrow {
+    position: absolute;
+    right: 1%;
+    bottom: 2%;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: var(--cream);
+    color: var(--ink);
+    transition: transform 0.35s var(--ease);
+  }
+
+  @media (hover: hover) {
+    &__next:hover &__next-photo img {
+      transform: scale(1.08);
+    }
+  }
+
+  @media (hover: hover) {
+    &__next:hover &__next-arrow {
+      transform: translate(3px, 3px) scale(1.06);
+    }
+  }
+
+  &__text {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 4.5rem;
+    left: var(--gutter);
+    pointer-events: none;
+
+    p {
+      max-width: 24rem;
+      margin-top: 0.5rem;
+      font-size: var(--text-lg);
+    }
+  }
+
+  &__story.is-open &__text {
+    animation: hero-in 0.7s var(--ease) 0.15s both;
+  }
+
+  &__open-title {
+    font-size: var(--text-heading);
+    line-height: 0.98;
+  }
+
+  &__scroll {
+    position: absolute;
+    right: var(--gutter);
+    bottom: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    font-size: var(--text-sm);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  &__cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    display: none;
+    width: 2.25rem;
+    height: 2.25rem;
+    color: var(--clay);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform;
+
+    svg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.3s var(--ease);
+    }
+
+    &.is-active {
+      color: var(--cream);
+    }
+
+    &.is-active svg {
+      transform: rotate(30deg) scale(1.25);
+    }
+  }
+
+  @media (width >= 48rem) {
+    &__head {
+      top: 7rem;
+      right: 1%;
+      left: 50%;
+      padding-left: var(--gutter);
+    }
+
+    &__tiles {
+      display: none;
+    }
+
+    &__rule,
+    &__title {
+      display: block;
+    }
+
+    &__hit {
+      cursor: none;
+    }
+
+    &__cursor {
+      display: block;
+    }
+
+    &__cta--top {
+      position: absolute;
+      top: calc(7rem + var(--text-headline) * 2.2 + 1rem);
+      left: calc(50% + var(--gutter));
+      z-index: 11;
+      display: inline-flex;
+      margin: 0;
+      opacity: 0;
+
+      @media (hover: hover) {
+        &:hover {
+          opacity: 1;
+        }
+      }
+    }
+
+    // One quarter of the stage.
+    &__window {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(var(--index) * 25%);
+      z-index: 1;
+      display: block;
+      width: 25%;
+      color: var(--on-dark);
+      pointer-events: none;
+      transition: opacity 0.3s;
+
+      &.is-behind {
+        opacity: 0;
+      }
+    }
+
+    &__arch {
+      position: absolute;
+      top: 52%;
+      right: var(--gutter);
+      bottom: calc(4.75rem + var(--text-title) * 2.1);
+      left: var(--gutter);
+      overflow: hidden;
+      // Half the arch's own width, so the top is always a true semicircle.
+      border-radius: calc(12.5vw - var(--gutter)) calc(12.5vw - var(--gutter)) var(--radius) var(--radius);
+      container-type: size;
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s var(--ease);
+      }
+    }
+
+    &__window.is-open &__arch img {
+      transform: scale(1.12);
+    }
+
+    &__fill {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(var(--inset) round var(--radius));
+      opacity: 0;
+      transition: opacity 0.28s ease;
+
+      > img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.1);
+        transition: transform 0.6s var(--ease);
+      }
+    }
+
+    &__window.is-open &__fill {
+      opacity: 1;
+    }
+
+    &__window.is-open &__fill > img {
+      transform: none;
+    }
+
+    &__window-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, var(--scrim), var(--scrim-soft) 48%, var(--scrim-soft) 62%, var(--scrim));
+    }
+
+    // Stage-sized again, shifted back so the copy lines up with the original.
+    &__copy {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(var(--index) * -100%);
+      width: 400%;
+
+      .hero-stage__rise {
+        animation: none;
+      }
+
+      .hero-stage__soft {
+        color: var(--on-dark);
+      }
+
+      .hero-stage__cta {
+        border-color: var(--on-dark);
+      }
+    }
+
+    &__fill .hero-stage__title {
+      left: var(--gutter);
+    }
+
+    &__text {
+      bottom: 2rem;
+
+      p {
+        position: absolute;
+        bottom: 0.25rem;
+        left: calc(50% - var(--gutter));
+        width: 24%;
+        margin: 0;
+      }
+    }
+
+    &__scroll {
+      bottom: 1.3rem;
+    }
+
+    // Where the original component puts it: right of centre.
+    &__next {
+      top: 34%;
+      right: auto;
+      left: 69.5%;
+      width: min(17.8vw, 40svh);
+    }
+  }
+
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(125%);
+  }
+}
+
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+// Keeps a photo's subject in the middle of a round or arched window.
+.hero-stage__arch img.hero-stage__focus,
+.hero-stage__next-photo img.hero-stage__focus {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(
+    calc(var(--zoom) * 100cqw),
+    calc(100cqh / (2 * min(var(--fy), 1 - var(--fy))) / var(--ratio))
+  );
+  max-width: none;
+  height: auto;
+  translate: calc(var(--fx) * -100%) calc(var(--fy) * -100%);
+  transform-origin: calc(var(--fx) * 100%) calc(var(--fy) * 100%);
+}
+
+.hero-stage__next-photo {
+  container-type: size;
+}
+
+// On upright tablets the columns are narrow, so the arches stay short enough to frame their photo.
+@media (width >= 48rem) and (max-aspect-ratio: 1/1) {
+  .hero-stage .hero-stage__arch {
+    top: auto;
+    height: 30vw;
+  }
+}

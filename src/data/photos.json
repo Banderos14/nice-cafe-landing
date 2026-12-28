@@ -1,0 +1,511 @@
+{
+  "barista-steam": {
+    "width": 3840,
+    "height": 2200,
+    "widths": [
+      1280,
+      1920,
+      2880,
+      3840
+    ]
+  },
+  "barista-steam-tall": {
+    "width": 1400,
+    "height": 2500,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "cappuccino": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "counter-window": {
+    "width": 2600,
+    "height": 1733,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1800
+    ]
+  },
+  "drink-americano": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "drink-bumble": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "drink-chai": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "drink-chocolate": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "drink-creme": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "drink-double": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "drink-flat": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "drink-ginseng": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "drink-ginseng-cappuccino": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "drink-iced-americano": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "drink-iced-chai": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "drink-iced-flat": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "drink-iced-latte": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "drink-iced-matcha": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "drink-macchiato": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "drink-mango": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "drink-matcha": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "drink-mocha": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "drink-strawberry": {
+    "width": 1300,
+    "height": 1560,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "espresso": {
+    "width": 1300,
+    "height": 1953,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "flat-white": {
+    "width": 1400,
+    "height": 1750,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "grapefruit-juice": {
+    "width": 1600,
+    "height": 2400,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "iced-matcha": {
+    "width": 1400,
+    "height": 1360,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "latte-hands": {
+    "width": 1600,
+    "height": 1067,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "lemon-juice": {
+    "width": 1300,
+    "height": 2311,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "matcha-duo": {
+    "width": 3840,
+    "height": 2200,
+    "widths": [
+      1280,
+      1920,
+      2880,
+      3840
+    ]
+  },
+  "matcha-duo-tall": {
+    "width": 1400,
+    "height": 2500,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "ochre-room": {
+    "width": 2000,
+    "height": 1333,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1800
+    ]
+  },
+  "orange-juice": {
+    "width": 1600,
+    "height": 2400,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "pastry-case": {
+    "width": 3840,
+    "height": 2200,
+    "widths": [
+      1280,
+      1920,
+      2880,
+      3840
+    ]
+  },
+  "pastry-case-tall": {
+    "width": 1400,
+    "height": 2500,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "pistachio-croissant": {
+    "width": 1400,
+    "height": 2100,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "portafilter": {
+    "width": 1800,
+    "height": 1200,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1800
+    ]
+  },
+  "room-glass": {
+    "width": 3840,
+    "height": 2200,
+    "widths": [
+      1280,
+      1920,
+      2880,
+      3840
+    ]
+  },
+  "room-glass-tall": {
+    "width": 1400,
+    "height": 2500,
+    "widths": [
+      800,
+      1400
+    ]
+  },
+  "room-sun": {
+    "width": 1800,
+    "height": 2700,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1800
+    ]
+  },
+  "room-white": {
+    "width": 1400,
+    "height": 1993,
+    "widths": [
+      400,
+      640,
+      960,
+      1280
+    ]
+  },
+  "sig-coffee": {
+    "width": 1600,
+    "height": 1900,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "sig-iced": {
+    "width": 1600,
+    "height": 1900,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "sig-juice": {
+    "width": 1600,
+    "height": 1900,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "steam-shadow": {
+    "width": 1600,
+    "height": 2000,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "sun-cup": {
+    "width": 1800,
+    "height": 2400,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1800
+    ]
+  },
+  "sunny-window": {
+    "width": 2600,
+    "height": 1733,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1800
+    ]
+  },
+  "teapot": {
+    "width": 1600,
+    "height": 2400,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1600
+    ]
+  },
+  "terrace-evening": {
+    "width": 2000,
+    "height": 1636,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1800
+    ]
+  },
+  "warm-corner": {
+    "width": 2400,
+    "height": 2400,
+    "widths": [
+      400,
+      640,
+      960,
+      1280,
+      1800
+    ]
+  }
+}

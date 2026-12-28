@@ -1,0 +1,242 @@
+.board {
+  --price: 4.5rem;
+
+  // The photo it talks about is only there on wide screens.
+  &__hint {
+    display: none;
+  }
+
+  &__path {
+    position: relative;
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  &__frame {
+    max-width: 66rem;
+    margin: 0 auto;
+    padding: clamp(0.5rem, 1.2vw, 1rem);
+    border-radius: var(--radius);
+    background: url('/photos/wood.webp') center / cover;
+    box-shadow: 0 30px 50px -34px var(--shadow);
+  }
+
+  &__paper {
+    padding: clamp(0.75rem, 2.5vw, 2rem);
+    border-radius: calc(var(--radius) - 0.5rem);
+    background: var(--cream);
+  }
+
+  &__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+
+    button {
+      min-height: 2.75rem;
+      padding: 0.5rem 1.4rem;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      font-family: var(--font);
+      font-weight: 600;
+      transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+
+      @media (hover: hover) {
+        &:hover {
+          border-color: var(--clay);
+        }
+      }
+
+      &[aria-pressed='true'] {
+        border-color: var(--clay);
+        background: var(--clay);
+        color: var(--on-dark);
+      }
+    }
+  }
+
+  &__body {
+    display: grid;
+    gap: clamp(1rem, 3vw, 3rem);
+    margin-top: 1.5rem;
+  }
+
+  &__photo {
+    position: relative;
+    display: none;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    background: var(--sand);
+
+    img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      // The old photo stays whole underneath until the new one has covered it.
+      z-index: 0;
+      opacity: 0;
+      transform: scale(1.06);
+      transition: opacity 0s 0.4s, transform 0s 0.4s;
+
+      &.is-current {
+        z-index: 1;
+        transition: opacity 0.4s ease, transform 0.7s var(--ease);
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    p {
+      position: absolute;
+      z-index: 2;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      padding: 0.5rem 1.25rem;
+      border-radius: 99px;
+      background: var(--cream);
+      font-family: var(--serif);
+      font-size: var(--text-lg);
+      font-style: italic;
+      animation: row-in 0.35s var(--ease);
+    }
+  }
+
+  &__columns,
+  &__list button {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  &__columns {
+    justify-content: flex-end;
+    padding: 0 0.875rem 0.5rem;
+    border-bottom: 2px solid var(--wood);
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+
+    span {
+      width: var(--price);
+      text-align: right;
+    }
+  }
+
+  ul {
+    margin-top: 0.5rem;
+  }
+
+  li {
+    animation: row-in 0.4s var(--ease) backwards;
+  }
+
+  &__list button {
+    width: 100%;
+    padding: 0.7rem 0.875rem;
+    border-radius: var(--radius-sm);
+    text-align: left;
+    transition: background-color 0.2s;
+
+    &[aria-current='true'] {
+      background: var(--sand);
+    }
+  }
+
+  &__name {
+    font-family: var(--font);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.3;
+
+    small {
+      display: block;
+      color: var(--ink-soft);
+      font-family: var(--body);
+      font-size: var(--text-sm);
+      font-weight: 400;
+    }
+  }
+
+  &__leader {
+    flex: 1;
+    min-width: 0;
+    border-bottom: 2px dotted var(--tan);
+  }
+
+  &__price {
+    flex: none;
+    width: var(--price);
+    color: var(--rust);
+    font-family: var(--font);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  &__extras {
+    padding: 1rem 0.875rem 0;
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+  }
+
+  @media (width >= 56rem) {
+    &__hint {
+      display: inline;
+    }
+
+    &__list {
+      align-self: center;
+    }
+
+    &__body {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: start;
+    }
+
+    // The photo starts level with the first drink, then holds the middle of the screen.
+    &__photo {
+      --photo-height: min(40rem, calc(100svh - var(--header-height) - 3rem));
+
+      position: sticky;
+      top: calc((100svh + var(--header-height) - var(--photo-height)) / 2);
+      display: block;
+      height: var(--photo-height);
+      margin-top: 2.75rem;
+    }
+  }
+
+  @media (width < 30rem) {
+    --price: 3.5rem;
+
+    &__tabs {
+      gap: 0.25rem;
+    }
+
+    &__tabs button {
+      padding-inline: 0.6rem;
+      font-size: var(--text-sm);
+    }
+
+    &__leader {
+      border: 0;
+    }
+
+    &__list button,
+    &__columns {
+      gap: 0.4rem;
+      padding-inline: 0.5rem;
+    }
+
+    &__name {
+      font-size: var(--text-base);
+    }
+  }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}

@@ -1,5 +1,357 @@
-// Order matters: variables must come first so CSS custom properties
-// are defined before reset uses them via var().
-@use 'variables';
-@use 'typography';
-@use 'reset';
+// A cappuccino, terracotta and walnut.
+:root {
+  --wall: #f3e7d6;
+  --cream: #fbf4e9;
+  --sand: #e8d3b8;
+  --tan: #c4967a;
+  --peach: #eaaf88;
+  --clay: #b55335;
+  --rust: #8f3c22;
+  --wood: #7b4a2c;
+  --wood-deep: #3d2517;
+  --ink: #33211a;
+  --ink-soft: #6f5646;
+  --on-dark: #fbf4e9;
+  --on-dark-soft: rgb(251 244 233 / 76%);
+  --walnut-light: rgb(61 37 23 / 35%);
+  --walnut-shade: rgb(45 26 15 / 60%);
+  --line: rgb(61 37 23 / 16%);
+  --line-on-dark: rgb(251 244 233 / 24%);
+  --scrim: rgb(38 21 10 / 72%);
+  --scrim-soft: rgb(38 21 10 / 14%);
+  --shadow: rgb(91 50 24 / 26%);
+
+  --font: 'Jost Variable', Futura, 'Century Gothic', system-ui, sans-serif;
+
+  --text-sm: 0.875rem;
+  --text-ring: 0.8125rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 2vw, 2rem);
+  --text-title: clamp(1.75rem, 2.7vw, 3.25rem);
+  --text-heading: clamp(2.5rem, 6vw, 6.5rem);
+  --text-headline: clamp(2.75rem, 4.9vw, 6.25rem);
+  --text-section: clamp(2.5rem, 4.6vw, 5.25rem);
+  --text-narrow: clamp(2.25rem, 3.6vw, 4rem);
+  --text-sheet: 2rem;
+
+  --gutter: clamp(1.25rem, 2.78vw, 3rem);
+  --header-height: 4.75rem;
+  --section-space: clamp(5rem, 9vw, 9rem);
+  --radius: 1.5rem;
+  --radius-sm: 0.875rem;
+  --inset: 0.5rem;
+  --body: 'Manrope Variable', 'Avenir Next', system-ui, sans-serif;
+  --serif: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+// Base rules sit in a cascade layer, so Tailwind utilities on the hero can override them.
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    // Keeps a focused control from hiding under the fixed bar.
+    scroll-padding-top: calc(var(--header-height) + var(--inset));
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    position: relative;
+    overflow-x: clip;
+    background: var(--wall);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font);
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-underline-offset: 0.25em;
+  }
+
+  button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  figure {
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: var(--sand);
+  }
+
+  figure img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--clay);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--peach);
+    color: var(--ink);
+  }
+}
+
+.section {
+  padding: var(--section-space) var(--gutter);
+}
+
+// Headings pair a soft italic line with a heavy upright one.
+.heading {
+  font-size: var(--text-section);
+  line-height: 1;
+
+  span,
+  b {
+    display: block;
+  }
+
+  span {
+    padding-bottom: 0.08em;
+    color: var(--clay);
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  b {
+    font-family: var(--font);
+    font-weight: 800;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+  }
+}
+
+// The bean travels above backgrounds and photos, and below anything marked .over-bean.
+.bean-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+html[data-bean-hidden] .bean-layer {
+  visibility: hidden;
+}
+
+.over-bean {
+  position: relative;
+  z-index: 6;
+}
+
+// A round seat for the bean, ringed with slowly turning lettering.
+.seat {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+
+  &__ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: var(--wood);
+    font-family: var(--font);
+    font-size: var(--text-ring);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    animation: seat-turn 36s linear infinite;
+  }
+
+  &__slot {
+    width: 68%;
+    aspect-ratio: 1;
+  }
+}
+
+@keyframes seat-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+// Section titles set in the middle, with room for the seat on one side.
+.intro {
+  display: grid;
+  gap: 2rem var(--gutter);
+  align-items: center;
+  justify-items: center;
+  text-align: center;
+
+  p {
+    max-width: 36rem;
+    margin: 1rem auto 0;
+    color: var(--ink-soft);
+    text-wrap: balance;
+    font-size: var(--text-lg);
+  }
+
+  .seat {
+    width: min(48vw, 17rem);
+  }
+
+  @media (width >= 56rem) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) minmax(0, 1fr);
+
+    .seat {
+      width: min(100%, 18rem);
+    }
+
+    &__left {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    &__text {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    &__right {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.6rem 1.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 99px;
+  font-family: var(--font);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.3s, border-color 0.3s, color 0.3s, transform 0.2s var(--ease);
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--ink);
+      color: var(--on-dark);
+    }
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &--solid {
+    background-color: var(--ink);
+    color: var(--on-dark);
+
+    @media (hover: hover) {
+      &:hover {
+        border-color: var(--clay);
+        background-color: var(--clay);
+      }
+    }
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 40;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--on-dark);
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+// !important is deliberate here: a visitor's motion setting has to beat every component rule.
+/* stylelint-disable declaration-no-important */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+// Invisible waypoints that lead the bean through the side margins.
+.bean-way {
+  --way: clamp(9rem, 15vw, 15rem);
+
+  position: absolute;
+  top: 50%;
+  display: none;
+  width: var(--way);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  pointer-events: none;
+
+  &--left {
+    left: max(0rem, calc(((100% - 66rem) / 2 - var(--way)) / 2));
+  }
+
+  &--right {
+    right: max(0rem, calc(((100% - 66rem) / 2 - var(--way)) / 2));
+  }
+
+  @media (width >= 56rem) {
+    display: block;
+  }
+}

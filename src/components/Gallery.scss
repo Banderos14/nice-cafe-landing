@@ -1,0 +1,94 @@
+.gallery {
+  &__path {
+    position: relative;
+  }
+
+  &__way {
+    top: calc(100% + var(--section-space));
+    right: 12%;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 46vw;
+    grid-auto-flow: dense;
+    gap: var(--inset);
+    margin-top: 3rem;
+
+    img {
+      transition: transform 0.6s var(--ease);
+    }
+
+    @media (hover: hover) {
+      figure:hover img {
+        transform: scale(1.05);
+      }
+    }
+  }
+
+  &__large {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  &__tall {
+    grid-row: span 2;
+  }
+
+  &__wide {
+    grid-column: span 2;
+  }
+
+  // Walnut boards under a warm glaze.
+  &__seat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.75rem;
+    border-radius: var(--radius);
+    background: linear-gradient(rgb(61 37 23 / 55%), rgb(61 37 23 / 75%)), url('/photos/wood.webp') center / cover;
+    color: var(--on-dark);
+    text-align: center;
+
+    .seat {
+      width: min(74%, 15rem);
+    }
+
+    .seat__ring {
+      fill: var(--peach);
+    }
+
+    p {
+      font-family: var(--serif);
+      font-size: var(--text-base);
+      font-style: italic;
+      line-height: 1.3;
+    }
+  }
+
+  @media (width >= 48rem) {
+    &__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 21vw;
+      gap: 1rem;
+    }
+
+    &__seat p {
+      font-size: var(--text-lg);
+    }
+  }
+
+  // Tablet tiles are small: a smaller ring keeps the two lines inside.
+  @media (48rem <= width < 68rem) {
+    &__seat .seat {
+      width: 56%;
+    }
+
+    &__seat p {
+      font-size: var(--text-sm);
+    }
+  }
+}
