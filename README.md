@@ -1,7 +1,7 @@
 <h1 align="center">SAVVA</h1>
 
 <p align="center">
-  My landing page for a coffee house, with a 3D bean at its heart.<br>
+  Coffee house landing page with a 3D bean.<br>
   <a href="https://banderos14.github.io/nice-cafe-landing/"><b>Open the site</b></a>
 </p>
 

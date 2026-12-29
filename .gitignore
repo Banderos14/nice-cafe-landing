@@ -140,3 +140,5 @@ vite.config.ts.timestamp-*
 
 # Full-size photo originals, the source for `npm run photos`
 photos-original/
+
+.DS_Store
